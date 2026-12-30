@@ -3,6 +3,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    private static let inAppLogo: NSImage = NSImage(named: "InAppLogo") ?? NSApplication.shared.applicationIconImage
+
     @EnvironmentObject private var model: PackagerModel
     @EnvironmentObject private var updateChecker: UpdateChecker
     @State private var showDetails = false
@@ -243,7 +245,7 @@ struct ContentView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 12) {
-                        Image(nsImage: NSApplication.shared.applicationIconImage)
+                        Image(nsImage: Self.inAppLogo)
                             .resizable()
                             .interpolation(.high)
                             .frame(width: 58, height: 58)
@@ -594,7 +596,7 @@ struct ContentView: View {
 
     private var titleBar: some View {
         HStack {
-            Image(nsImage: NSApplication.shared.applicationIconImage)
+            Image(nsImage: Self.inAppLogo)
                 .resizable()
                 .interpolation(.high)
                 .frame(width: 54, height: 54)
@@ -603,14 +605,14 @@ struct ContentView: View {
                 Text("TRAKTOR STEM PACKAGER")
                     .font(.system(size: 14, weight: .semibold))
                     .tracking(0.7)
-                Text("LUCKYSTAR PRODUCTIONS")
+                Text("glueksstern.music")
                     .font(.system(size: 9, weight: .semibold))
                     .tracking(2.2)
                     .foregroundStyle(Color.white.opacity(0.46))
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
-                Text("v1.0.3")
+                Text("v1.0.4")
                     .font(.system(size: 10, weight: .semibold, design: .monospaced))
                     .foregroundStyle(Color.white.opacity(0.62))
                 Text("AAC + VERIFIED LOSSLESS")

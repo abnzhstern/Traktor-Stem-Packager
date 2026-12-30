@@ -1,4 +1,4 @@
-TRAKTOR STEM PACKAGER — MAC INSTALLATION
+TRAKTOR STEM PACKAGER 1.0.4 — MAC INSTALLATION
 
 This build is not Apple-notarized. Installation may require one brief Terminal step, depending on your Mac's security settings. Terminal is not needed for normal use after installation.
 

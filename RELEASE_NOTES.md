@@ -1,3 +1,9 @@
+# Version 1.0.4
+
+- Added a four-note neon Dock icon and kept the original logo in the app and User Guide.
+- Updated the app credit to glueksstern.music. Audio packaging is unchanged.
+
+
 # Version 1.0.3
 
 - Collects and validates the master and all four stems before beginning the Lossless Linked Stems handoff.

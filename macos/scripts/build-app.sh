@@ -7,7 +7,8 @@ PROJECT_DIR=${MACOS_DIR:h}
 RUNTIME_DIR="$MACOS_DIR/Runtime/macos-arm64"
 BUILD_DIR="$MACOS_DIR/build"
 APP_DIR="$BUILD_DIR/Traktor Stem Packager.app"
-ICON_SOURCE="$MACOS_DIR/Resources/AppIcon-1024.png"
+ICON_SOURCE="$MACOS_DIR/Resources/DockIcon-1024.png"
+IN_APP_LOGO="$MACOS_DIR/Resources/AppIcon-1024.png"
 ICONSET_DIR="$BUILD_DIR/AppIcon.iconset"
 
 chmod +x "$SCRIPT_DIR/prepare-runtime.sh"
@@ -29,6 +30,8 @@ npm ci --omit=dev
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources/Runtime" "$APP_DIR/Contents/Resources/Engine"
 cp "$SWIFT_BIN_DIR/TraktorStemPackager" "$APP_DIR/Contents/MacOS/TraktorStemPackager"
 cp "$MACOS_DIR/Info.plist" "$APP_DIR/Contents/Info.plist"
+cp "$IN_APP_LOGO" "$APP_DIR/Contents/Resources/InAppLogo.png"
+cmp "$IN_APP_LOGO" "$APP_DIR/Contents/Resources/InAppLogo.png"
 cp "$RUNTIME_DIR/node" "$RUNTIME_DIR/ffmpeg" "$RUNTIME_DIR/ffprobe" "$APP_DIR/Contents/Resources/Runtime/"
 cp -R "$PROJECT_DIR/src" "$PROJECT_DIR/vendor" "$PROJECT_DIR/node_modules" "$PROJECT_DIR/package.json" "$APP_DIR/Contents/Resources/Engine/"
 cp "$PROJECT_DIR/THIRD_PARTY_NOTICES.md" "$APP_DIR/Contents/Resources/"
